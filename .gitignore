@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 浏览器数据（含登录 session，不能上传）
+browser_data/
+
+# PyInstaller 构建产物
+build/
+dist/
+
+# 用户运行时数据
+logs/
+
+# macOS
+.DS_Store
+
+# 用户本地配置（如有敏感信息可加入，当前 config.json 作为示例模板保留）
