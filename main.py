@@ -121,8 +121,8 @@ def clear_browser_data():
 async def main():
     print("正在启动小红书自动评论系统...")
 
-    # 清理浏览器数据目录，确保每次运行都重新登录
-    clear_browser_data()
+    # 如需切换账号，取消下一行注释后运行一次，再注释回来
+    # clear_browser_data()
 
     try:
         # ========== 1. 确保浏览器已启动并登录 ==========
@@ -160,10 +160,14 @@ async def main():
                 post_result = await mcp_module.post_comment(url=lines_urls[index], comment=comment)
                 print(post_result)
 
-                # 添加配置的延迟时间，避免过于频繁
-                delay_seconds = CONFIG.get("comment_delay_minutes", 15) * 60
-                print(f"⏰ 等待 {delay_seconds // 60} 分钟后继续下一条评论...")
-                await asyncio.sleep(delay_seconds)
+                # 添加随机延迟时间，避免过于频繁
+                # 在配置的分钟数基础上 ±40% 随机波动，更接近真人行为
+                base_delay = CONFIG.get("comment_delay_minutes", 15) * 60
+                random_delay = base_delay * random.uniform(0.6, 1.4)
+                jitter = random.uniform(-10, 10)  # 额外 ±10秒抖动
+                final_delay = random_delay + jitter
+                print(f"⏰ 等待 {final_delay:.1f} 秒（约 {final_delay/60:.1f} 分钟）后继续下一条评论...")
+                await asyncio.sleep(final_delay)
 
             except Exception as e:
                 print(f"❌ 评论发布失败: {type(e).__name__}: {str(e)}")

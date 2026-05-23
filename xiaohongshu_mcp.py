@@ -6,6 +6,7 @@
 
 import asyncio
 import os
+import random
 import sys
 from datetime import datetime
 from playwright.async_api import async_playwright
@@ -363,11 +364,19 @@ async def post_comment(url: str, comment: str) -> str:
         if not comment_input:
             return "未能找到评论输入框，无法发布评论"
 
-        # 输入评论内容
+        # 输入评论内容（模拟真人打字：逐字符输入，带随机延迟和停顿）
         await comment_input.click()
-        await asyncio.sleep(1)
-        await main_page.keyboard.type(comment)
-        await asyncio.sleep(1)
+        await asyncio.sleep(random.uniform(0.8, 1.5))
+
+        for i, char in enumerate(comment):
+            await main_page.keyboard.type(char)
+            # 每个字符之间随机延迟 80~220ms
+            await asyncio.sleep(random.uniform(0.08, 0.22))
+            # 每隔 8~15 个字符，模拟停顿思考 0.5~1.5 秒
+            if i > 0 and i % random.randint(8, 15) == 0:
+                await asyncio.sleep(random.uniform(0.5, 1.5))
+
+        await asyncio.sleep(random.uniform(0.8, 1.5))
 
         # 发送评论
         send_success = False
